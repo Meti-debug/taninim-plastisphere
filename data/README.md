@@ -1,10 +1,5 @@
 # Input data
 
-The scripts read their input tables from this folder. The tables are not kept
-in the repository; they are deposited with the manuscript as Supplementary
-Data. Raw reads are in the NCBI SRA under BioProject
-PRJNA1458552.
-
 | file | contents | used by |
 |---|---|---|
 | `counts.csv` | Kraken2/Bracken species counts from the EPI2ME `wf-metagenomics` workflow (`Lig_wf-metagenomics-counts-species.csv`): `species`, one column per library named by its library label, then the taxonomy columns | 01, 02, 04, 05, 06 |
