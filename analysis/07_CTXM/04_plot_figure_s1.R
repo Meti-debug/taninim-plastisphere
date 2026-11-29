@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# Figure S6, panels A and B.
+# Figure S1, panels A and B.
 #
-#   Rscript analysis/07_CTXM/04_plot_figure_s6.R
+#   Rscript analysis/07_CTXM/04_plot_figure_s1.R
 #
 # A  the same tree as Figure 5C (panel_tree() in plot_helpers.R)
 # B  the variable sites among the drawn sequences, read from the alignment the
@@ -168,8 +168,8 @@ p <- p + theme_tree() +
 
 W <- total_in + 0.25
 dir.create(OUTDIR, showWarnings = FALSE, recursive = TRUE)
-pdf_out <- file.path(OUTDIR, "FigureS6_AB.pdf")
-png_out <- file.path(OUTDIR, "FigureS6_AB.png")
+pdf_out <- file.path(OUTDIR, "FigureS1_AB.pdf")
+png_out <- file.path(OUTDIR, "FigureS1_AB.png")
 ggsave(pdf_out, p, width = W, height = FIG_H, device = cairo_pdf)
 ggsave(png_out, p, width = W, height = FIG_H, dpi = 600)
 cat(pdf_out, " / ", png_out, " written (", round(W, 2), " x ", FIG_H, " in)\n", sep = "")

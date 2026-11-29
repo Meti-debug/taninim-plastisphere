@@ -1,4 +1,4 @@
-# Non-marine taxa in river-mouth water (Results 3.3, Supplementary-6)
+# Non-marine taxa in river-mouth water (Table S4)
 #
 # Taxa detected (>= 1 read) in at least two of three S1 water replicates and in
 # at least two of three R2 plastic or R2 water replicates, and with no reads in

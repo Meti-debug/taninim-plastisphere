@@ -70,7 +70,7 @@ stem_support <- function(tr, og_tips) {
 }
 
 
-# The tree drawn in Figure 5C and Figure S6, prepared identically for both:
+# The tree drawn in Figure 5C and Figure S1, prepared identically for both:
 #   1. root on the group 9 outgroup;
 #   2. collapse zero-length branches in the complete tree;
 #   3. prune to the tips listed in TIPS (the outgroup is not drawn);

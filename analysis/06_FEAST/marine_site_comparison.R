@@ -7,7 +7,7 @@
 # two would be equally similar. The same comparison is made for water.
 # Statistic: mean distance from river samples to Sc minus mean distance to S1,
 # with an exact permutation of the six marine labels (20 splits).
-# Reported in Results 3.2.
+# Not reported in the manuscript; exploratory.
 #
 # Run from the repository root:
 #   Rscript analysis/06_FEAST/marine_site_comparison.R
