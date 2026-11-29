@@ -48,11 +48,4 @@ these library labels:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | library | S1W1 | S1W2 | S1W3 | S1P4 | S1P2 | S1P3 | ScW1 | ScW2 | ScW3 | ScP1 | ScP2 | ScP3 |
 
-## Two taxonomic sources, never combined
-
-- **Species-level profiles** (`counts.csv`): diversity, ordination,
-  PERMANOVA, core taxa, pathogen abundances, source tracking and the
-  reference tree.
-- **97% OTUs** (`otu_table.tsv`): OTU richness and the shared and unique
-  comparisons between sites and sample types only. No OTU carries a taxonomic
-  assignment, and no Kraken2 species is treated as an OTU.
+##
