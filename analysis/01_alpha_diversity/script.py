@@ -12,13 +12,8 @@ OUTPUT (in analysis/01_alpha_diversity/output/)
     alpha_diversity.tsv    the per-library Shannon index as a table.
 
 METHOD
-    Shannon     natural log, on species relative abundances, zeros dropped.
-    Tests       Welch's t-test, plastic vs water, at each site (n = 3 per type,
-                Fig. 3A-D) and across all sites (n = 12 per type, Fig. 3E).
-                Mann-Whitney U is reported alongside.  Within one site there
-                are only 20 ways to split six libraries into three plastic and
-                three water, so a permutation test cannot give a two-sided
-                p below 0.10; this is why the per-site test is Welch's t-test.
+    Shannon     Welch's t-test, plastic vs water, at each site (n = 3 per type,
+                Fig. 3A-D) and  Mann-Whitney U across all sites (n = 12 per type, Fig. 3E).
 """
 import os
 import json
