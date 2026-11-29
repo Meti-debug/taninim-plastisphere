@@ -1,7 +1,6 @@
 """Beta diversity, ordination and PERMANOVA (Figure 3F-H).
 
-WHAT IT DOES
-    Figure 3F-H. the three methods are implemented directly so that the exact
+Figure 3F-H. the three methods are implemented directly so that the exact
     model being fitted is visible, and so that the permutation scheme can be
     restricted the way this design requires.
 
