@@ -1,10 +1,10 @@
-# Sensitivity of the river-sea turnover result to the distance measure
+# Sensitivity of river-sea turnover to the distance measure
 #
-# Repeats the river or sea x sample type PERMANOVA (adonis2, terms added
-# sequentially, 9,999 permutations) and the within-site permutation test of
-# river-sea turnover (analysis/02_beta_diversity/dispersion_turnover.R) under six distance measures.
-# Also reports, for each fraction, the ratio of the median river-sea distance to
-# the median distance between sites within the same salinity regime.
+# Repeats the river/sea x sample-type PERMANOVA and the within-site
+# river-sea turnover test using six distance measures.
+# For each sample type, calculates the ratio of the median river-sea
+# dissimilarity to the median dissimilarity between sites within the
+# same salinity regime.
 #
 # Run from the repository root:
 #   Rscript analysis/02_beta_diversity/metric_robustness.R
