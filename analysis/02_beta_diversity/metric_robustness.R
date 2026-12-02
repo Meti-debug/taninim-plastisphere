@@ -34,7 +34,6 @@ cross   <- outer(rs == "river", rs == "sea")
 samereg <- outer(rs, rs, "==") & !outer(site, site, "==")
 same_t  <- function(tp, t) outer(tp == t, tp == t)
 turn    <- function(D, tp) median(D[cross & same_t(tp, "Water")]) - median(D[cross & same_t(tp, "Plastic")])
-clr     <- function(M) { L <- log(M + 1); L - rowMeans(L) }
 
 dists <- list(
   "Bray-Curtis, read counts"         = function() vegdist(X, "bray"),
@@ -42,7 +41,7 @@ dists <- list(
   "Bray-Curtis, relative abundance"  = function() vegdist(X / rowSums(X), "bray"),
   "Jaccard, presence-absence"        = function() vegdist(X, "jaccard", binary = TRUE),
   "Hellinger"                        = function() dist(decostand(X, "hellinger")),
-  "Aitchison, CLR with pseudocount 1" = function() dist(clr(X)))
+  "Robust Aitchison" = function() vegdist(X, "robust.aitchison"))
 
 out <- do.call(rbind, lapply(names(dists), function(nm) {
   d <- dists[[nm]](); D <- as.matrix(d)
@@ -51,11 +50,12 @@ out <- do.call(rbind, lapply(names(dists), function(nm) {
   perm <- replicate(NPERM, { t2 <- type
     for (s in unique(site)) { k <- site == s; t2[k] <- sample(t2[k]) }
     turn(D, t2) })
+  centre <- median(perm)
   med <- function(mask, t) median(D[mask & same_t(type, t)])
   data.frame(metric = nm,
     water_river_sea   = signif(med(cross, "Water"), 4),
     plastic_river_sea = signif(med(cross, "Plastic"), 4),
-    turnover_p        = (sum(perm >= obs) + 1) / (NPERM + 1),
+    turnover_p        = (sum(abs(perm - centre) >= abs(obs - centre)) + 1) / (NPERM + 1),
     water_ratio       = round(med(cross, "Water")   / med(samereg, "Water"), 2),
     plastic_ratio     = round(med(cross, "Plastic") / med(samereg, "Plastic"), 2),
     interaction_R2    = round(a$R2[3], 3),
