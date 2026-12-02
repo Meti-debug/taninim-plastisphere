@@ -98,12 +98,14 @@ perm <- replicate(NPERM, {
   }
   turnover_diff(t2)
 })
-p_val <- (sum(perm >= obs) + 1) / (NPERM + 1)
+centre <- median(perm)
+p_val  <- (sum(abs(perm - centre) >= abs(obs - centre)) + 1) / (NPERM + 1)
 
 cat("\n## River-sea turnover\n")
 cat("water median:  ", median(D[cross & outer(type == "Water",   type == "Water")]), "\n")
 cat("plastic median:", median(D[cross & outer(type == "Plastic", type == "Plastic")]), "\n")
 cat("difference:    ", obs, "\n")
+cat("null centre:   ", centre, "\n")
 cat("permutation p: ", p_val, "\n")
 
 # -- 7. River or sea x sample type PERMANOVA -----------------------------------
