@@ -13,7 +13,8 @@ observed difference = plastic share - water share.
 Null model: sample type has no effect. Within each site the six
 libraries (3 P + 3 W) are shuffled and three are labelled "plastic",
 the other three "water". The statistic is recomputed for every shuffle.
-One-sided p = (number of shuffles with difference >= observed + 1) / (N + 1).
+Two-sided p = (number of shuffles at least as far from the centre of the
+null distribution as the observed difference, + 1) / (N + 1).
 """
 import sys
 import numpy as np
@@ -55,8 +56,10 @@ for k in range(N_PERM):
         pg[s], wg[s] = list(six[:3]), list(six[3:])
     null[k] = stat(pg, wg)[0]
 
-p = (np.sum(null >= obs) + 1) / (N_PERM + 1)
+centre = np.median(null)
+p = (np.sum(np.abs(null - centre) >= np.abs(obs - centre)) + 1) / (N_PERM + 1)
 print(f"Plastic: {a_p} of {t_p} OTUs at all four sites ({100*a_p/t_p:.2f}%)")
 print(f"Water:   {a_w} of {t_w} OTUs at all four sites ({100*a_w/t_w:.2f}%)")
 print(f"Difference = {100*obs:.2f} percentage points; "
-      f"one-sided permutation p = {p:.4f} ({N_PERM} within-site shuffles)")
+      f"two-sided permutation p = {p:.4f} ({N_PERM} within-site shuffles); "
+      f"null centre = {centre:.5f}")
