@@ -17,7 +17,8 @@ Observed statistic = retention(plastic) - retention(water).
 Null model: sample type has no effect,
 so within each site the six libraries (3 P + 3 W) are shuffled and three are
 labelled plastic, three water; the statistic is recomputed 9,999 times.
-One-sided p = (shuffles with statistic >= observed + 1) / (9,999 + 1).
+Two-sided p = (shuffles at least as far from the centre of the null
+distribution as the observed statistic, + 1) / (9,999 + 1).
 """
 import numpy as np
 import pandas as pd
@@ -76,15 +77,16 @@ for t, name in [(0, "Plastic-bound"), (1, "Planktonic")]:
         print(f"    {s}")
 
 rng = np.random.default_rng(SEED)
-hits = 0
-for _ in range(N_PERM):
+null = np.empty(N_PERM)
+for i in range(N_PERM):
     lab = {}
     for s in SITES:
         six = rng.permutation(obs_lab[s][0] + obs_lab[s][1])
         lab[s] = (list(six[:3]), list(six[3:]))
     o = summary(lab)
-    if retention(*o[0]) - retention(*o[1]) >= stat_obs - 1e-12:
-        hits += 1
-p = (hits + 1) / (N_PERM + 1)
+    null[i] = retention(*o[0]) - retention(*o[1])
+centre = np.median(null)
+p = (np.sum(np.abs(null - centre) >= np.abs(stat_obs - centre) - 1e-12) + 1) / (N_PERM + 1)
 print(f"Retention difference = {100 * stat_obs:.1f} percentage points; "
-      f"one-sided within-site permutation p = {p:.4f} ({N_PERM} shuffles)")
+      f"two-sided within-site permutation p = {p:.4f} ({N_PERM} shuffles); "
+      f"null centre = {centre:.5f}")
