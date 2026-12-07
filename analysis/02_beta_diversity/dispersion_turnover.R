@@ -47,6 +47,11 @@ site <- factor(meta_clean$Site, levels = c("R1", "R2", "S1", "Sc"))
 type <- factor(meta_clean$SampleType)
 rs   <- factor(ifelse(site %in% c("R1", "R2"), "river", "sea"))
 print(table(site, type))
+# Independent check of the site and sample-type PERMANOVA reported from
+# analysis/02_beta_diversity/script.py, with all samples permuted freely.
+# The reported test restricts sample-type permutations to within site.
+# R-squared and F do not depend on the permutation scheme and both reach
+# the smallest p attainable with 9,999 permutations, so the two agree.
 print(adonis2(bray ~ site + type, by = "terms", permutations = NPERM))
 
 # -- 2. Dispersion: site x sample type (8 groups of 3) -------------------------
