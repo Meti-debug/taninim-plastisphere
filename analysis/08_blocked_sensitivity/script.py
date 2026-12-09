@@ -6,14 +6,9 @@ Usage: python analysis/08_blocked_sensitivity/script.py
 
 The tests reported for Fig. 3E, Fig. 5A and the all-sites bar of Fig. 5B pool
 all 24 libraries and compare 12 plastic-bound with 12 planktonic samples. The
-null distribution of that comparison treats every library as exchangeable, so
-it ignores the fact that libraries are nested within four sampling sites. This
+null distribution of that comparison treats every library as exchangeable. This
 script repeats each comparison against a site-blocked null and reports both
 p-values side by side.
-
-The test statistic is unchanged. The Mann-Whitney U statistic is a monotone
-function of the rank sum of one group, so permuting labels and recomputing the
-rank sum permutes U. Only the null model differs.
 
 Null model: sample type has no effect, so within each site the six libraries
 (3 plastic + 3 planktonic) are relabelled, three as plastic and three as
